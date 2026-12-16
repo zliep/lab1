@@ -2,7 +2,7 @@
 DROP TABLE IF EXISTS work_schedules CASCADE;
 DROP TABLE IF EXISTS post_offices CASCADE;
 
-
+	
 CREATE TABLE post_offices (
     post_office_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     address VARCHAR(200) NOT NULL,
@@ -14,6 +14,8 @@ CREATE TABLE post_offices (
 );
 
 CREATE TABLE work_schedules (
+    schedule_id INTEGER
+        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     post_office_id INTEGER NOT NULL,
     department_id INTEGER NOT NULL
         CHECK (department_id > 0),
@@ -32,12 +34,9 @@ CREATE TABLE work_schedules (
     break_start TIME,
     break_end TIME,
 
-    CONSTRAINT pk_work_schedules
-        PRIMARY KEY (post_office_id, department_id, weekday),
-
     CONSTRAINT fk_schedule_post_office
         FOREIGN KEY (post_office_id)
-        REFERENCES post_offices (post_office_id)
+        REFERENCES post_offices(post_office_id)
         ON UPDATE CASCADE
         ON DELETE CASCADE,
 
